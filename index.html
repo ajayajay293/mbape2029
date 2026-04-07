@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mbappe Contract Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    window.va = window.va || function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    :root {
+      --rm-white: #f7f8fb;
+      --rm-gold: #cfb53b;
+      --rm-navy: #0f1d3a;
+      --rm-navy-soft: #20365f;
+      --rm-shadow: rgba(15, 29, 58, 0.12);
+      --rm-card: rgba(255, 255, 255, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Montserrat", sans-serif;
+      color: var(--rm-navy);
+      background:
+        radial-gradient(circle at top left, rgba(207, 181, 59, 0.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(32, 54, 95, 0.08), transparent 35%),
+        linear-gradient(135deg, #ffffff 0%, var(--rm-white) 45%, #eef2fb 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+
+    body::before {
+      width: 22rem;
+      height: 22rem;
+      top: -8rem;
+      right: -6rem;
+      background: radial-gradient(circle, rgba(207, 181, 59, 0.24), transparent 68%);
+    }
+
+    body::after {
+      width: 28rem;
+      height: 28rem;
+      bottom: -12rem;
+      left: -8rem;
+      background: radial-gradient(circle, rgba(15, 29, 58, 0.12), transparent 70%);
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    .panel {
+      width: min(1180px, 100%);
+      display: grid;
+      gap: 2rem;
+    }
+
+    .hero,
+    .metrics {
+      backdrop-filter: blur(18px);
+      background: var(--rm-card);
+      border: 1px solid rgba(207, 181, 59, 0.25);
+      box-shadow: 0 24px 70px var(--rm-shadow);
+    }
+
+    .hero {
+      border-radius: 32px;
+      padding: 2.5rem 1.25rem 2rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.28rem;
+      text-transform: uppercase;
+      color: var(--rm-gold);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      width: min(720px, 100%);
+      margin: 1rem auto 0;
+      font-size: clamp(0.98rem, 2vw, 1.15rem);
+      line-height: 1.7;
+      color: var(--rm-navy-soft);
+    }
+
+    .countdown {
+      margin-top: 2.3rem;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .time-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 1.35rem 0.75rem 1.15rem;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(240, 244, 253, 0.92));
+      border: 1px solid rgba(15, 29, 58, 0.08);
+    }
+
+    .time-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--rm-gold), rgba(207, 181, 59, 0.1));
+    }
+
+    .time-value {
+      display: block;
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.18rem;
+      text-transform: uppercase;
+      color: var(--rm-navy-soft);
+    }
+
+    .deadline {
+      margin-top: 1.6rem;
+      font-size: 0.95rem;
+      color: var(--rm-navy-soft);
+    }
+
+    .salary-section {
+      margin-top: 1.7rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .salary-card {
+      width: 100%;
+      padding: 1.25rem 1.2rem;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(240, 244, 253, 0.92));
+      border: 1px solid rgba(15, 29, 58, 0.08);
+      box-shadow: 0 16px 32px rgba(15, 29, 58, 0.08);
+      text-align: center;
+    }
+
+    .salary-label {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18rem;
+      text-transform: uppercase;
+      color: var(--rm-gold);
+    }
+
+    .salary-value {
+      margin: 0.55rem 0 0;
+      font-size: clamp(1.8rem, 4vw, 3.35rem);
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      color: var(--rm-navy);
+    }
+
+    .salary-subvalues {
+      margin-top: 0.7rem;
+      display: grid;
+      gap: 0.25rem;
+      color: var(--rm-navy-soft);
+      font-size: 0.96rem;
+    }
+
+    .salary-note {
+      margin-top: 0.8rem;
+      font-size: 0.82rem;
+      color: var(--rm-navy-soft);
+      line-height: 1.5;
+    }
+
+    .expired {
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: 18px;
+      background: rgba(207, 181, 59, 0.14);
+      color: var(--rm-navy);
+      font-weight: 700;
+    }
+
+    .credits {
+      margin-top: 1.4rem;
+      font-size: 0.86rem;
+      color: var(--rm-navy-soft);
+    }
+
+    .credits-line + .credits-line {
+      margin-top: 0.3rem;
+    }
+
+    .credits a {
+      color: var(--rm-navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .credits a:hover,
+    .credits a:focus-visible {
+      text-decoration: underline;
+      text-decoration-color: var(--rm-gold);
+      text-underline-offset: 0.18rem;
+    }
+
+    @media (max-width: 900px) {
+      .countdown {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        padding-inline: 0.9rem;
+      }
+
+      .hero {
+        padding: 2rem 0.95rem 1.5rem;
+        border-radius: 24px;
+      }
+
+      .countdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .time-card {
+        padding-block: 1.15rem 1rem;
+      }
+
+      .deadline {
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="panel" aria-label="Mbappe contract countdown">
+      <div class="hero">
+        <p class="eyebrow">Real Madrid Contract Watch</p>
+        <h1>Hold your breath for the final countdown.</h1>
+        <p class="subtitle">
+          A live countdown to Kylian Mbappe's Real Madrid contract expiry on June 30, 2029 at 23:59:59.
+        </p>
+
+        <div class="countdown" id="countdown" aria-live="polite">
+          <article class="time-card">
+            <span class="time-value" id="years">0</span>
+            <span class="time-label">Years</span>
+          </article>
+          <article class="time-card">
+            <span class="time-value" id="months">0</span>
+            <span class="time-label">Months</span>
+          </article>
+          <article class="time-card">
+            <span class="time-value" id="days">0</span>
+            <span class="time-label">Days</span>
+          </article>
+          <article class="time-card">
+            <span class="time-value" id="hours">0</span>
+            <span class="time-label">Hours</span>
+          </article>
+          <article class="time-card">
+            <span class="time-value" id="minutes">0</span>
+            <span class="time-label">Minutes</span>
+          </article>
+          <article class="time-card">
+            <span class="time-value" id="seconds">0</span>
+            <span class="time-label">Seconds</span>
+          </article>
+        </div>
+
+        <section class="salary-section" aria-label="Mbappe salary cost">
+          <article class="salary-card">
+            <p class="salary-label">Real Madrid Cost So Far</p>
+            <p class="salary-value" id="salary-eur-live">EUR 0</p>
+            <div class="salary-subvalues">
+              <span id="salary-inr-live">INR 0</span>
+              <span id="salary-ngn-live">NGN 0</span>
+            </div>
+            <p class="salary-note">(official confirmed data)</p>
+          </article>
+        </section>
+
+        <p class="deadline" id="deadline-text"></p>
+        <div class="expired" id="expired-message" hidden>
+          The contract window has officially expired.
+        </div>
+        <div class="credits">
+          <div class="credits-line">
+            website made by
+            <a href="https://www.instagram.com/jarzxganzz?igsh=MWxkcWNtamtmb2s3dA==" target="_blank" rel="noreferrer noopener">JarzX</a>
+            and
+            <a href="https://www.instagram.com/jarzxganzz?igsh=MWxkcWNtamtmb2s3dA==" target="_blank" rel="noreferrer noopener">JarzX</a>
+            probs.
+          </div>
+          <div class="credits-line">
+            support us by visiting
+            <a href="https://madridstats.com" target="_blank" rel="noreferrer noopener">madridstats.com</a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const deadline = new Date("2029-06-30T23:59:59");
+    const salaryStartDate = new Date("2024-07-01T00:00:00");
+    const annualSalaryEur = 71670000;
+    const eurToInr = 106.54;
+    const eurToNgn = 1618.1;
+
+    const countdownElements = {
+      years: document.getElementById("years"),
+      months: document.getElementById("months"),
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds")
+    };
+
+    const salaryElements = {
+      eurLive: document.getElementById("salary-eur-live"),
+      inrLive: document.getElementById("salary-inr-live"),
+      ngnLive: document.getElementById("salary-ngn-live")
+    };
+
+    const deadlineText = document.getElementById("deadline-text");
+    const expiredMessage = document.getElementById("expired-message");
+
+    function formatCurrency(value, locale, currency, maximumFractionDigits = 0) {
+      return new Intl.NumberFormat(locale, {
+        style: "currency",
+        currency,
+        maximumFractionDigits
+      }).format(value);
+    }
+
+    function renderSalaryCosts(now) {
+      const elapsedMs = Math.max(0, now - salaryStartDate);
+      const msPerYear = 365.2425 * 24 * 60 * 60 * 1000;
+      const liveCostEur = annualSalaryEur * (elapsedMs / msPerYear);
+
+      salaryElements.eurLive.textContent = formatCurrency(liveCostEur, "en-IE", "EUR");
+      salaryElements.inrLive.textContent = formatCurrency(liveCostEur * eurToInr, "en-IN", "INR");
+      salaryElements.ngnLive.textContent = formatCurrency(liveCostEur * eurToNgn, "en-NG", "NGN");
+    }
+
+    function pad(value) {
+      return String(value).padStart(2, "0");
+    }
+
+    function addCalendarUnits(date, amount, unit) {
+      const result = new Date(date);
+
+      if (unit === "years") {
+        result.setFullYear(result.getFullYear() + amount);
+      } else if (unit === "months") {
+        result.setMonth(result.getMonth() + amount);
+      } else if (unit === "days") {
+        result.setDate(result.getDate() + amount);
+      } else if (unit === "hours") {
+        result.setHours(result.getHours() + amount);
+      } else if (unit === "minutes") {
+        result.setMinutes(result.getMinutes() + amount);
+      } else if (unit === "seconds") {
+        result.setSeconds(result.getSeconds() + amount);
+      }
+
+      return result;
+    }
+
+    function diffCalendar(startDate, endDate) {
+      if (endDate <= startDate) {
+        return {
+          years: 0,
+          months: 0,
+          days: 0,
+          hours: 0,
+          minutes: 0,
+          seconds: 0,
+          totalMs: 0,
+          totalDays: 0,
+          totalHours: 0
+        };
+      }
+
+      const diff = {
+        years: 0,
+        months: 0,
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        totalMs: endDate - startDate
+      };
+
+      let cursor = new Date(startDate);
+      const units = ["years", "months", "days", "hours", "minutes", "seconds"];
+
+      for (const unit of units) {
+        let step = 0;
+
+        while (true) {
+          const next = addCalendarUnits(cursor, 1, unit);
+          if (next <= endDate) {
+            cursor = next;
+            step += 1;
+          } else {
+            break;
+          }
+        }
+
+        diff[unit] = step;
+      }
+
+      diff.totalDays = diff.totalMs / (1000 * 60 * 60 * 24);
+      diff.totalHours = diff.totalMs / (1000 * 60 * 60);
+      return diff;
+    }
+
+    function renderCountdown() {
+      const now = new Date();
+      const diff = diffCalendar(now, deadline);
+
+      countdownElements.years.textContent = pad(diff.years);
+      countdownElements.months.textContent = pad(diff.months);
+      countdownElements.days.textContent = pad(diff.days);
+      countdownElements.hours.textContent = pad(diff.hours);
+      countdownElements.minutes.textContent = pad(diff.minutes);
+      countdownElements.seconds.textContent = pad(diff.seconds);
+      renderSalaryCosts(now);
+
+      deadlineText.textContent = "Contract expiry: June 30, 2029 at 23:59:59";
+
+      if (diff.totalMs <= 0) {
+        expiredMessage.hidden = false;
+      }
+    }
+
+    renderCountdown();
+    setInterval(renderCountdown, 1000);
+  </script>
+</body>
+</html>
